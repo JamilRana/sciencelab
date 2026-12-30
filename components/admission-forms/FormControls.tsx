@@ -13,6 +13,7 @@ import {
   DEFAULT_REGULAR_FORM,
   DEFAULT_SSC_2027_FORM,
   DEFAULT_JSC_2026_FORM,
+  getCurrentBengaliYear,
 } from "./types";
 import {
   Printer,
@@ -609,8 +610,8 @@ export function FormControls({
             </span>
           </div>
 
-          {/* Row 1: Exam/Form Title & Subtitle */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {/* Row 1: Exam/Form Title, Academic Year & Campus */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div>
               <label className="block text-xs font-bold text-zinc-700 mb-1">
                 পরীক্ষা / ব্যাচের শিরোনাম
@@ -648,6 +649,19 @@ export function FormControls({
                   ভর্তি পরীক্ষা
                 </button>
               </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-zinc-700 mb-1">
+                শিক্ষাবর্ষ (Academic Year)
+              </label>
+              <input
+                type="text"
+                value={formData.academicYear ?? getCurrentBengaliYear()}
+                onChange={(e) => updateField("academicYear", e.target.value)}
+                placeholder={getCurrentBengaliYear()}
+                className="w-full px-3 py-1.5 text-xs border border-zinc-300 rounded-lg focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+              />
             </div>
 
             <div>

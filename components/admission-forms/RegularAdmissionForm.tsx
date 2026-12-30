@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { AdmissionFormData, FillMode, ColorTheme } from "./types";
+import { AdmissionFormData, FillMode, ColorTheme, getCurrentBengaliYear } from "./types";
 
 interface RegularAdmissionFormProps {
   data: AdmissionFormData;
@@ -84,14 +84,14 @@ export function RegularAdmissionForm({
           {/* Header Row */}
           <div className="flex items-start justify-between gap-2 border-b pb-2 border-zinc-200 shrink-0">
               {/* Left: Circuit Emblem */}
-              <div className="w-20 pt-0.5 shrink-0 flex flex-col items-center justify-center">
+              <div className="w-24 pt-0.5 shrink-0 flex flex-col items-center justify-center">
                 <img
                   src="/circuit_emblem.png"
                   alt="Emblem"
                   className="h-9 w-auto object-contain"
                 />
                 <span className="text-[9px] font-semibold text-zinc-500 tracking-tighter mt-0.5">
-                  EST. 2018
+                  EST. 2015
                 </span>
               </div>
 
@@ -115,8 +115,8 @@ export function RegularAdmissionForm({
               </div>
 
               {/* Right: Passport Photo Frame */}
-              <div className="w-20 shrink-0 flex flex-col items-center">
-                <div className="w-[74px] h-[86px] border border-dashed border-zinc-400 rounded bg-zinc-50/70 flex flex-col items-center justify-center p-1 text-center overflow-hidden">
+              <div className="w-28 shrink-0 flex flex-col items-center">
+                <div className="w-[96px] h-[120px] border border-dashed border-zinc-400 rounded bg-zinc-50/70 flex flex-col items-center justify-center p-1 text-center overflow-hidden">
                   {!isBlank && data.photoUrl ? (
                     <img
                       src={data.photoUrl}
@@ -163,7 +163,7 @@ export function RegularAdmissionForm({
                     শিক্ষাবর্ষ:
                   </span>
                   <span className="font-bold text-zinc-800">
-                    ২০২৬
+                    {data.academicYear || getCurrentBengaliYear()}
                   </span>
                 </div>
               </div>
@@ -285,7 +285,7 @@ export function RegularAdmissionForm({
               </div>
 
               {/* Office Registration Details */}
-              <div className="grid grid-cols-3 gap-2.5 pt-1">
+              <div className="grid grid-cols-2 gap-2.5 pt-1">
                 <div className="border-2 border-dashed border-red-500 rounded px-3 py-2 min-h-[54px] bg-red-50/30 flex flex-col justify-center">
                   <div className="flex items-baseline justify-between">
                     <span className="font-bold text-red-600 text-xs">ভর্তি রোল নং:-</span>
@@ -293,16 +293,6 @@ export function RegularAdmissionForm({
                   </div>
                   <div className="font-extrabold text-red-700 text-center text-sm tracking-wider pt-0.5">
                     {!isBlank ? data.rollNo : ""}
-                  </div>
-                </div>
-
-                <div className="border-2 border-dashed border-red-500 rounded px-3 py-2 min-h-[54px] bg-red-50/30 flex flex-col justify-center">
-                  <div className="flex items-baseline justify-between">
-                    <span className="font-bold text-red-600 text-xs">রেজিস্ট্রেশন নং:-</span>
-                    <span className="text-[8px] font-bold text-red-500">[অফিস]</span>
-                  </div>
-                  <div className="font-extrabold text-red-700 text-center text-sm tracking-wider pt-0.5">
-                    {!isBlank ? data.registrationNo : ""}
                   </div>
                 </div>
 
@@ -319,40 +309,32 @@ export function RegularAdmissionForm({
 
             </div>
 
-            {/* ভর্তির নিয়মাবলী ও অঙ্গীকারনামা */}
+            {/* ভর্তির নিয়মাবলী */}
             <div className={`shrink-0 border border-dashed ${themeStyles.dashedBorder} rounded-md p-2.5 bg-zinc-50/60 text-[10.5px] text-zinc-700 space-y-0.5`}>
               <span className="font-bold text-zinc-900 block border-b border-zinc-200 pb-0.5">
-                ভর্তির সাধারণ নিয়মাবলী ও শিক্ষার্থীর অঙ্গীকারনামা:
+                ভর্তির সাধারণ নিয়মাবলী:
               </span>
               <ul className="list-disc list-inside space-y-0.5 text-zinc-600">
                 <li>ক্লাসে নিয়মিত উপস্থিতি ও কোচিং সেন্টারের সকল নিয়ম-শৃঙ্খলা কঠোরভাবে মেনে চলতে হবে।</li>
                 <li>প্রতি মাসের ১০ তারিখের মধ্যে চলতি মাসের নির্ধারিত বেতন পরিশোধ করতে হবে।</li>
                 <li>যেকোনো ধরনের অশালীন আচরণ বা শৃঙ্খলা ভঙ্গ প্রতিষ্ঠানের নিয়ম অনুযায়ী শাস্তিযোগ্য অপরাধ।</li>
-                <li>আমি অঙ্গীকার করছি যে, উপরে প্রদত্ত সকল তথ্য সত্য ও সঠিক।</li>
               </ul>
             </div>
 
           {/* Form Bottom: Signatures */}
-          <div className="pt-3.5 border-t border-zinc-200 shrink-0 flex items-end justify-between px-4 text-xs font-bold text-zinc-700">
+          <div className="pt-3.5 border-t border-zinc-200 shrink-0 flex items-end justify-between px-8 text-xs font-bold text-zinc-700">
             <div className="flex flex-col items-center">
               <div className="h-9 flex flex-col justify-end mb-1">
-                <div className="w-36 border-b border-zinc-400 border-dashed" />
-              </div>
-              <span className="text-zinc-800">শিক্ষার্থীর স্বাক্ষর</span>
-            </div>
-
-            <div className="flex flex-col items-center">
-              <div className="h-9 flex flex-col justify-end mb-1">
-                <div className="w-36 border-b border-zinc-400 border-dashed" />
+                <div className="w-40 border-b border-zinc-400 border-dashed" />
               </div>
               <span className="text-zinc-800">অভিভাবকের স্বাক্ষর</span>
             </div>
 
             <div className="flex flex-col items-center">
               <div className="h-9 flex flex-col justify-end mb-1">
-                <div className="w-36 border-b border-zinc-400 border-dashed" />
+                <div className="w-40 border-b border-zinc-400 border-dashed" />
               </div>
-              <span className="text-zinc-800">ভর্তি কর্মকর্তার স্বাক্ষর</span>
+              <span className="text-zinc-800">কর্তৃপক্ষের স্বাক্ষর</span>
             </div>
           </div>
 

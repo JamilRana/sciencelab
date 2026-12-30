@@ -94,7 +94,7 @@ export function SpecialBatchForm({
                 className="h-9 w-auto object-contain"
               />
               <span className="text-[9px] font-semibold text-zinc-500 tracking-tighter mt-0.5">
-                EST. 2018
+                EST. 2015
               </span>
             </div>
 
