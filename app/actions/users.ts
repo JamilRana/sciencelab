@@ -28,6 +28,9 @@ export async function createUserAction(data: {
   role: string;
 }) {
   await requireRole("ADMIN");
+  if (!data.password || data.password.trim().length < 8) {
+    return { success: false, error: "Password must be at least 8 characters long" };
+  }
   try {
     const existing = await prisma.user.findUnique({
       where: { username: data.username.trim() },
@@ -62,6 +65,9 @@ export async function updateUserAction(id: number, data: {
   password?: string;
 }) {
   await requireRole("ADMIN");
+  if (!data.password || data.password.trim().length < 8) {
+    return { success: false, error: "Password must be at least 8 characters long" };
+  }
   try {
     const user = await prisma.user.findUnique({ where: { id } });
     if (!user) return { success: false, error: "User not found" };
@@ -89,6 +95,9 @@ export async function updateUserAction(id: number, data: {
     }
 
     if (data.password && data.password.trim().length > 0) {
+      if (data.password.trim().length < 8) {
+        return { success: false, error: "Password must be at least 8 characters long" };
+      }
       updateData.password = await bcrypt.hash(data.password, 10);
     }
 

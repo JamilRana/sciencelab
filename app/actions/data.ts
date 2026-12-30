@@ -50,7 +50,7 @@ export async function getExamsAction() {
 }
 
 export async function getTeachersAction() {
-  await requireRole(["ADMIN", "STAFF", "TEACHER"]);
+  await requireRole(["ADMIN", "STAFF"]);
   return await prisma.teacher.findMany({ orderBy: { name: "asc" } });
 }
 
@@ -68,9 +68,18 @@ export async function getExpensesAction() {
 }
 
 export async function getMarksAction() {
-  await requireRole(["ADMIN", "STAFF", "TEACHER"]);
+  await requireRole(["ADMIN", "STAFF"]);
   return await prisma.mark.findMany({
-    include: { student: true, examSubject: { include: { exam: true, teacher: true, marks: true } } },
+    include: {
+      student: { select: { id: true, name: true, roll: true, class: true } },
+      examSubject: {
+        include: {
+          exam: true,
+          teacher: { select: { id: true, name: true } },
+          marks: true,
+        },
+      },
+    },
   });
 }
 

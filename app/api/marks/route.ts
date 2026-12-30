@@ -12,7 +12,15 @@ export async function GET() {
   }
 
   const marks = await prisma.mark.findMany({
-    include: { student: true, examSubject: { include: { exam: true, teacher: true } } },
+    include: {
+      student: { select: { id: true, name: true, roll: true, class: true } },
+      examSubject: {
+        include: {
+          exam: true,
+          teacher: { select: { id: true, name: true } },
+        },
+      },
+    },
   });
 
   return NextResponse.json(marks);
@@ -26,7 +34,35 @@ export async function POST(request: Request) {
   const session = { user: auth.user };
 
   const body = await request.json();
-  const { examSubjectId, studentId, written, objective } = body;
+  const examSubjectIdNum = parseInt(body?.examSubjectId, 10);
+  const studentIdNum = parseInt(body?.studentId, 10);
+  const writtenNum = Number(body?.written);
+  const objectiveNum = Number(body?.objective);
+
+  if (
+    isNaN(examSubjectIdNum) ||
+    isNaN(studentIdNum) ||
+    !Number.isFinite(writtenNum) ||
+    !Number.isFinite(objectiveNum) ||
+    writtenNum < 0 ||
+    objectiveNum < 0
+  ) {
+    return NextResponse.json({ error: "Invalid mark input values." }, { status: 400 });
+  }
+
+  const subject = await prisma.examSubject.findUnique({
+    where: { id: examSubjectIdNum },
+    select: { teacherId: true, totalMark: true },
+  });
+  if (!subject) {
+    return NextResponse.json({ error: "Exam subject not found." }, { status: 404 });
+  }
+  if (writtenNum + objectiveNum > subject.totalMark) {
+    return NextResponse.json(
+      { error: `Total marks cannot exceed ${subject.totalMark}.` },
+      { status: 400 }
+    );
+  }
 
   if (session?.user?.role === "TEACHER") {
     let teacherId = session.user.teacherId;
@@ -42,18 +78,14 @@ export async function POST(request: Request) {
       });
       teacherId = teacher?.id;
     }
-    const subject = await prisma.examSubject.findUnique({
-      where: { id: parseInt(examSubjectId, 10) },
-      select: { teacherId: true },
-    });
-    if (!teacherId || !subject || subject.teacherId !== teacherId) {
+    if (!teacherId || subject.teacherId !== teacherId) {
       return NextResponse.json({ error: "You can only enter marks for your assigned subjects." }, { status: 403 });
     }
     const existing = await prisma.mark.findUnique({
       where: {
         examSubjectId_studentId: {
-          examSubjectId: parseInt(examSubjectId, 10),
-          studentId: parseInt(studentId, 10),
+          examSubjectId: examSubjectIdNum,
+          studentId: studentIdNum,
         },
       },
     });
@@ -65,19 +97,19 @@ export async function POST(request: Request) {
   const mark = await prisma.mark.upsert({
     where: {
       examSubjectId_studentId: {
-        examSubjectId: parseInt(examSubjectId),
-        studentId: parseInt(studentId),
+        examSubjectId: examSubjectIdNum,
+        studentId: studentIdNum,
       },
     },
     update: {
-      written: parseFloat(written),
-      objective: parseFloat(objective),
+      written: writtenNum,
+      objective: objectiveNum,
     },
     create: {
-      examSubjectId: parseInt(examSubjectId),
-      studentId: parseInt(studentId),
-      written: parseFloat(written),
-      objective: parseFloat(objective),
+      examSubjectId: examSubjectIdNum,
+      studentId: studentIdNum,
+      written: writtenNum,
+      objective: objectiveNum,
     },
   });
 

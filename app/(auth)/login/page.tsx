@@ -133,9 +133,9 @@ export default function LoginPage() {
             Coaching Center Portal
           </p>
         </div>
-        <h2 className="text-base font-bold text-center text-zinc-800 mb-6">
+        <h1 className="text-base font-bold text-center text-zinc-800 mb-6">
           Sign In to Your Account
-        </h2>
+        </h1>
 
         {error && (
           <div className="bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3 rounded-lg mb-4 flex items-start gap-2">
@@ -170,16 +170,15 @@ export default function LoginPage() {
                 id="password"
                 required
                 disabled={loading || redirecting}
-                className="block w-full px-3 py-2 pr-10 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 disabled:bg-zinc-100 disabled:text-zinc-500 text-sm"
+                className="block w-full px-3 py-2 pr-11 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 disabled:bg-zinc-100 disabled:text-zinc-500 text-sm"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
                 disabled={loading || redirecting}
-                className="absolute inset-y-0 right-0 flex items-center pr-3 text-zinc-400 hover:text-zinc-600 focus:outline-none disabled:opacity-50"
+                className="absolute inset-y-0 right-0 w-11 flex items-center justify-center text-zinc-500 hover:text-zinc-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-r-md disabled:opacity-50"
                 aria-label={showPassword ? "Hide password" : "Show password"}
                 title={showPassword ? "Hide password" : "Show password"}
-                tabIndex={-1}
               >
                 {showPassword ? (
                   <EyeOff className="h-4 w-4" aria-hidden="true" />

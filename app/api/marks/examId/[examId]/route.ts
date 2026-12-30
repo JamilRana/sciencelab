@@ -25,6 +25,20 @@ export async function POST(request: Request) {
     const body = await request.json();
     const markData = markSchema.parse(body);
 
+    const subject = await prisma.examSubject.findUnique({
+      where: { id: markData.examSubjectId },
+      select: { teacherId: true, totalMark: true },
+    });
+    if (!subject) {
+      return NextResponse.json({ error: "Exam subject not found." }, { status: 404 });
+    }
+    if (markData.written + markData.objective > subject.totalMark) {
+      return NextResponse.json(
+        { error: `Total marks cannot exceed ${subject.totalMark}.` },
+        { status: 400 }
+      );
+    }
+
     if (session?.user?.role === "TEACHER") {
       let teacherId = session.user.teacherId;
       if (!teacherId) {
@@ -39,11 +53,7 @@ export async function POST(request: Request) {
         });
         teacherId = teacher?.id;
       }
-      const subject = await prisma.examSubject.findUnique({
-        where: { id: markData.examSubjectId },
-        select: { teacherId: true },
-      });
-      if (!teacherId || !subject || subject.teacherId !== teacherId) {
+      if (!teacherId || subject.teacherId !== teacherId) {
         return NextResponse.json({ error: "You can only enter marks for your assigned subjects." }, { status: 403 });
       }
       const existing = await prisma.mark.findUnique({
@@ -99,21 +109,52 @@ export async function GET(
 
   try {
     const { examId } = await params;
-    const examIdNum = parseInt(examId);
+    const examIdNum = parseInt(examId, 10);
+    if (isNaN(examIdNum) || examIdNum <= 0) {
+      return NextResponse.json({ error: "Invalid exam ID" }, { status: 400 });
+    }
+
+    let teacherFilterId: number | null = null;
+    if (auth.user.role === "TEACHER") {
+      teacherFilterId = auth.user.teacherId ?? null;
+      if (!teacherFilterId) {
+        const teacher = await prisma.teacher.findFirst({
+          where: {
+            OR: [
+              { userId: parseInt(auth.user.id, 10) },
+              { mobile: auth.user.username },
+            ],
+          },
+          select: { id: true },
+        });
+        teacherFilterId = teacher?.id ?? null;
+      }
+      if (!teacherFilterId) {
+        return NextResponse.json({ error: "Teacher profile not found" }, { status: 403 });
+      }
+    }
 
     // Fetch exam details with subjects
     const exam = await prisma.exam.findUnique({
       where: { id: examIdNum },
       include: {
         subjects: {
+          where: teacherFilterId !== null ? { teacherId: teacherFilterId } : undefined,
           include: {
-            teacher: true,
+            teacher: { select: { id: true, name: true } },
             marks: {
               where: {
                 student: { active: true },
               },
               include: {
-                student: true,
+                student: {
+                  select: {
+                    id: true,
+                    name: true,
+                    roll: true,
+                    class: true,
+                  },
+                },
               },
             },
           },
@@ -128,6 +169,14 @@ export async function GET(
     // Fetch all students in the class (regular batches only)
     const students = await prisma.student.findMany({
       where: { class: exam.class, active: true, batch: { programId: null } },
+      select: {
+        id: true,
+        name: true,
+        roll: true,
+        class: true,
+        gender: true,
+        batch: { select: { id: true, name: true, code: true } },
+      },
       orderBy: [
         { batch: { code: "asc" } },
         { roll: "asc" },

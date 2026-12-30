@@ -73,7 +73,10 @@ async function generateUsername(name: string, role: string): Promise<string> {
 export async function createUserAndProfileAction(
   rawData: RegistrationInput
 ): Promise<RegistrationResult> {
-  await requireRole(["ADMIN", "STAFF"]);
+  const caller = await requireRole(["ADMIN", "STAFF"]);
+  if ((rawData.role === "ADMIN" || rawData.role === "STAFF") && caller.role !== "ADMIN") {
+    throw new Error("Forbidden: Only ADMIN can create ADMIN or STAFF accounts.");
+  }
   try {
     let validatedData: z.infer<typeof studentRegistrationSchema | typeof teacherRegistrationSchema | typeof staffRegistrationSchema>;
     let role: string;

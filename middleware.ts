@@ -44,13 +44,24 @@ export async function middleware(req: NextRequest) {
     return NextResponse.redirect(new URL("/login", req.url));
   }
 
+  const validRoles = ["ADMIN", "STAFF", "TEACHER", "STUDENT"];
+  const hasValidRole = validRoles.includes(role);
+
+  // Defense-in-depth for non-auth, non-cron API routes
+  if (path.startsWith("/api/") && !path.startsWith("/api/auth") && !path.startsWith("/api/jobs/")) {
+    if (!isLoggedIn || !hasValidRole) {
+      return NextResponse.json({ error: "Unauthorized: Authentication required" }, { status: 401 });
+    }
+    return NextResponse.next();
+  }
+
   // Protected route enforcement: if not logged in, redirect to /login with callbackUrl
   const isProtectedPath =
     path.startsWith("/admin-route") ||
     path.startsWith("/teacher-route") ||
     path.startsWith("/student-route");
 
-  if (isProtectedPath && !isLoggedIn) {
+  if (isProtectedPath && (!isLoggedIn || !hasValidRole)) {
     const signInUrl = new URL("/login", req.url);
     signInUrl.searchParams.set("callbackUrl", path + req.nextUrl.search);
     return NextResponse.redirect(signInUrl);
@@ -62,7 +73,7 @@ export async function middleware(req: NextRequest) {
     return NextResponse.redirect(new URL(fallback, req.url));
   }
 
-  // Financial routes and user management are strictly ADMIN only (STAFF has no financial access)
+  // Financial routes, user management, and backups are strictly ADMIN only
   const adminOnlyRoutes = [
     "/admin-route/accounts",
     "/admin-route/fees",
@@ -70,6 +81,7 @@ export async function middleware(req: NextRequest) {
     "/admin-route/expenses",
     "/admin-route/payments",
     "/admin-route/users",
+    "/admin-route/backup",
   ];
   if (adminOnlyRoutes.some((route) => path.startsWith(route)) && role !== "ADMIN") {
     return NextResponse.redirect(new URL("/admin-route/dashboard", req.url));

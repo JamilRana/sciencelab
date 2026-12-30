@@ -40,12 +40,36 @@ export async function GET(request: Request) {
       ].filter(Boolean);
     }
 
+    const isTeacher = auth.user.role === "TEACHER";
     const students = await prisma.student.findMany({
       where: whereClause,
-      include: {
-        batch: { select: { id: true, name: true, code: true } },
-        school: { select: { id: true, name: true } },
-      },
+      select: isTeacher
+        ? {
+            id: true,
+            name: true,
+            roll: true,
+            class: true,
+            gender: true,
+            active: true,
+            image: true,
+            batch: { select: { id: true, name: true, code: true } },
+            school: { select: { id: true, name: true } },
+          }
+        : {
+            id: true,
+            name: true,
+            roll: true,
+            class: true,
+            gender: true,
+            active: true,
+            image: true,
+            mobile: true,
+            homeMobile: true,
+            fatherName: true,
+            motherName: true,
+            batch: { select: { id: true, name: true, code: true } },
+            school: { select: { id: true, name: true } },
+          },
       orderBy: [{ batch: { code: "asc" } }, { roll: "asc" }],
     });
 

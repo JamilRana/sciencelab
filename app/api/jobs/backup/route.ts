@@ -41,15 +41,15 @@ async function handleBackupCron(request: NextRequest) {
     let blobUrl = "";
     const sizeBytes = Buffer.byteLength(jsonContent, "utf8");
 
-    // 3. Upload to Vercel Blob
+    // 3. Upload to Vercel Blob (private access + random suffix)
     if (process.env.BLOB_READ_WRITE_TOKEN) {
       const blob = await put(`backups/${filename}`, jsonContent, {
-        access: "public",
-        addRandomSuffix: false,
+        access: "private",
+        addRandomSuffix: true,
         contentType: "application/json",
       });
       blobUrl = blob.url;
-      console.log(`[Backup Cron] Successfully uploaded to Vercel Blob: ${blob.url} (${(sizeBytes / 1024).toFixed(1)} KB)`);
+      console.log(`[Backup Cron] Successfully uploaded private backup to Vercel Blob (${(sizeBytes / 1024).toFixed(1)} KB)`);
 
       // 4. Prune old backups older than RETENTION_DAYS (30 days)
       const { blobs } = await list({ prefix: "backups/" });

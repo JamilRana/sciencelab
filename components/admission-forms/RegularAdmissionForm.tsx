@@ -17,7 +17,6 @@ export function RegularAdmissionForm({
   fillMode,
   theme = "emerald",
   showWatermark = true,
-  showDigitalSignature = true,
 }: RegularAdmissionFormProps) {
   const isBlank = fillMode === "blank";
 
@@ -58,8 +57,6 @@ export function RegularAdmissionForm({
     },
   }[theme];
 
-  const cleanMobileNumber = data.hotline.replace(/হটলাইন[:\s]*/gi, "").trim();
-
   return (
     <div
       className={`admission-form-print-sheet relative mx-auto bg-white text-zinc-900 font-bengali p-3 sm:p-4 w-full max-w-[794px] min-h-[1050px] border border-zinc-300 rounded-lg shadow-md print:shadow-none print:border-none print:p-0 print:max-w-none print:rounded-none select-none flex flex-col justify-between`}
@@ -82,11 +79,10 @@ export function RegularAdmissionForm({
         {/* ============================================================== */}
         {/* FULL PAGE: নিয়মিত শ্রেণি ভর্তি ফরম (REGULAR ADMISSION FORM)        */}
         {/* ============================================================== */}
-        <section className={`border-[1.5px] ${themeStyles.outerBorder} rounded-lg p-3.5 sm:p-4 bg-white relative flex flex-col justify-between flex-1`}>
+        <section className={`border-[1.5px] ${themeStyles.outerBorder} rounded-lg p-3.5 sm:p-4 bg-white relative flex flex-col justify-between flex-1 gap-2.5`}>
           
           {/* Header Row */}
-          <div className="shrink-0">
-            <div className="flex items-start justify-between gap-2 border-b pb-2 mb-2 border-zinc-200">
+          <div className="flex items-start justify-between gap-2 border-b pb-2 border-zinc-200 shrink-0">
               {/* Left: Circuit Emblem */}
               <div className="w-20 pt-0.5 shrink-0 flex flex-col items-center justify-center">
                 <img
@@ -116,12 +112,6 @@ export function RegularAdmissionForm({
                 <h2 className={`text-base font-bold mt-0.5 tracking-wide ${themeStyles.subtitleText}`}>
                   {data.formTitle || "নিয়মিত শ্রেণি ভর্তি ফরম (৬ষ্ঠ - ১০ম শ্রেণি)"}
                 </h2>
-
-                {cleanMobileNumber && (
-                  <p className="text-xs sm:text-sm font-extrabold text-zinc-950 tracking-wider font-mono mt-0.5">
-                    {cleanMobileNumber}
-                  </p>
-                )}
               </div>
 
               {/* Right: Passport Photo Frame */}
@@ -149,10 +139,10 @@ export function RegularAdmissionForm({
                   )}
                 </div>
               </div>
-            </div>
+          </div>
 
-            {/* Form Fields Box */}
-            <div className={`border ${themeStyles.innerBorder} rounded-md p-3 bg-white flex-1 flex flex-col justify-between gap-1 text-xs sm:text-sm`}>
+          {/* Form Fields Box */}
+          <div className={`border ${themeStyles.innerBorder} rounded-md p-3.5 bg-white flex-1 flex flex-col justify-between gap-2 text-xs sm:text-sm`}>
               
               {/* Row 1: ভর্তিচ্ছু শ্রেণি & শিক্ষাবর্ষ */}
               <div className="grid grid-cols-12 gap-1.5 text-xs">
@@ -330,7 +320,7 @@ export function RegularAdmissionForm({
             </div>
 
             {/* ভর্তির নিয়মাবলী ও অঙ্গীকারনামা */}
-            <div className={`mt-2.5 border border-dashed ${themeStyles.dashedBorder} rounded-md p-2.5 bg-zinc-50/60 text-[10.5px] text-zinc-700 space-y-0.5`}>
+            <div className={`shrink-0 border border-dashed ${themeStyles.dashedBorder} rounded-md p-2.5 bg-zinc-50/60 text-[10.5px] text-zinc-700 space-y-0.5`}>
               <span className="font-bold text-zinc-900 block border-b border-zinc-200 pb-0.5">
                 ভর্তির সাধারণ নিয়মাবলী ও শিক্ষার্থীর অঙ্গীকারনামা:
               </span>
@@ -341,7 +331,6 @@ export function RegularAdmissionForm({
                 <li>আমি অঙ্গীকার করছি যে, উপরে প্রদত্ত সকল তথ্য সত্য ও সঠিক।</li>
               </ul>
             </div>
-          </div>
 
           {/* Form Bottom: Signatures */}
           <div className="pt-3.5 border-t border-zinc-200 shrink-0 flex items-end justify-between px-4 text-xs font-bold text-zinc-700">
@@ -359,24 +348,12 @@ export function RegularAdmissionForm({
               <span className="text-zinc-800">অভিভাবকের স্বাক্ষর</span>
             </div>
 
-            {showDigitalSignature ? (
-              <div className="flex flex-col items-center">
-                <div className="h-9 flex flex-col items-center justify-end mb-1">
-                  <span className="font-serif italic font-bold text-indigo-900 text-sm tracking-widest rotate-[-5deg]">
-                    Director, SL
-                  </span>
-                  <div className="w-36 border-b border-zinc-400 mt-0.5" />
-                </div>
-                <span className="text-zinc-800">ভর্তি কর্মকর্তা / পরিচালক</span>
+            <div className="flex flex-col items-center">
+              <div className="h-9 flex flex-col justify-end mb-1">
+                <div className="w-36 border-b border-zinc-400 border-dashed" />
               </div>
-            ) : (
-              <div className="flex flex-col items-center">
-                <div className="h-9 flex flex-col justify-end mb-1">
-                  <div className="w-36 border-b border-zinc-400 border-dashed" />
-                </div>
-                <span className="text-zinc-800">ভর্তি কর্মকর্তা / পরিচালক</span>
-              </div>
-            )}
+              <span className="text-zinc-800">ভর্তি কর্মকর্তার স্বাক্ষর</span>
+            </div>
           </div>
 
         </section>

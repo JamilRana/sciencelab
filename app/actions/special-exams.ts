@@ -246,61 +246,74 @@ export async function getTeacherAssignedSpecialExamsAction() {
   }
 }
 
-export async function getSpecialExamDetailsAction(examId: number) {
-  try {
-    await requireRole(["ADMIN", "STAFF", "TEACHER", "STUDENT"]);
-    const exam = await prisma.specialExam.findUnique({
-      where: { id: examId },
-      include: {
-        program: {
-          include: {
-            subjects: true,
+const SAFE_SPECIAL_STUDENT_SELECT = {
+  id: true,
+  name: true,
+  roll: true,
+  class: true,
+  gender: true,
+  active: true,
+  batchId: true,
+  schoolId: true,
+  studentSubjects: true,
+  school: { select: { id: true, name: true } },
+  batch: { select: { id: true, name: true, code: true, programId: true } },
+} as const;
+
+async function fetchSpecialExamDetailsInternal(examId: number) {
+  const exam = await prisma.specialExam.findUnique({
+    where: { id: examId },
+    include: {
+      program: {
+        include: {
+          subjects: true,
+        },
+      },
+      batch: {
+        include: {
+          students: {
+            where: { active: true },
+            orderBy: { roll: "asc" },
+            select: SAFE_SPECIAL_STUDENT_SELECT,
           },
         },
-        batch: {
-          include: {
-            students: {
-              where: { active: true },
-              orderBy: { roll: "asc" },
-              include: {
-                studentSubjects: true,
-                school: true,
-              },
-            },
-          },
-        },
-        subjects: {
-          include: {
-            programSubject: true,
-            teacher: true,
-            marks: {
-              include: {
-                student: true,
-              },
+      },
+      subjects: {
+        include: {
+          programSubject: true,
+          teacher: { select: { id: true, name: true } },
+          marks: {
+            include: {
+              student: { select: { id: true, name: true, roll: true, class: true } },
             },
           },
         },
       },
+    },
+  });
+
+  if (!exam) return null;
+
+  if (!exam.batch) {
+    const allStudents = await prisma.student.findMany({
+      where: {
+        active: true,
+        batch: { programId: exam.programId },
+      },
+      orderBy: [{ batch: { code: "asc" } }, { roll: "asc" }],
+      select: SAFE_SPECIAL_STUDENT_SELECT,
     });
+    (exam as any).allStudents = allStudents;
+  }
 
+  return exam;
+}
+
+export async function getSpecialExamDetailsAction(examId: number) {
+  try {
+    await requireRole(["ADMIN", "STAFF", "TEACHER"]);
+    const exam = await fetchSpecialExamDetailsInternal(examId);
     if (!exam) return { success: false, error: "Exam not found" };
-
-    if (!exam.batch) {
-      const allStudents = await prisma.student.findMany({
-        where: {
-          active: true,
-          batch: { programId: exam.programId },
-        },
-        orderBy: [{ batch: { code: "asc" } }, { roll: "asc" }],
-        include: {
-          studentSubjects: true,
-          school: true,
-          batch: true,
-        },
-      });
-      (exam as any).allStudents = allStudents;
-    }
-
     return { success: true, data: exam };
   } catch (error) {
     console.error("Error getting special exam details:", error);
@@ -507,29 +520,35 @@ export async function updateSpecialExamStatusAction(examId: number, status: stri
 
 export async function getSpecialExamResultsAction(examId: number) {
   try {
-    await requireRole(["ADMIN", "STAFF", "TEACHER", "STUDENT"]);
-    const examDetails = await getSpecialExamDetailsAction(examId);
-    if (!examDetails.success || !examDetails.data) {
+    const caller = await requireRole(["ADMIN", "STAFF", "TEACHER", "STUDENT"]);
+    const exam = await fetchSpecialExamDetailsInternal(examId);
+    if (!exam) {
       return { success: false, error: "Exam data not found" };
     }
 
-    const exam = examDetails.data;
     let students = exam.batch?.students || [];
 
-    // If exam has no specific batch, fetch active students across all batches in this program
+    // If exam has no specific batch, use allStudents already fetched safely
     if (!exam.batchId) {
-      students = await prisma.student.findMany({
+      students = (exam as any).allStudents || [];
+    }
+
+    let studentFilterId: number | null = null;
+    if (caller.role === "STUDENT") {
+      const student = await prisma.student.findFirst({
         where: {
-          active: true,
-          batch: { programId: exam.programId },
+          OR: [
+            { userId: parseInt(caller.id, 10) },
+            { mobile: caller.username },
+            { email: caller.username },
+          ],
         },
-        orderBy: [{ batch: { code: "asc" } }, { roll: "asc" }],
-        include: {
-          studentSubjects: true,
-          school: true,
-          batch: true,
-        },
+        select: { id: true },
       });
+      if (!student) {
+        return { success: false, error: "Student profile not found" };
+      }
+      studentFilterId = student.id;
     }
 
     // Map subjects to subjectsConfig including creator-defined isCompulsory
@@ -590,7 +609,11 @@ export async function getSpecialExamResultsAction(examId: number) {
     });
 
     const isGraded = exam.kind === "MODEL_TEST";
-    const meritList = calculateBoardStandardResults(roster, marksMap, subjectsConfig);
+    const fullMeritList = calculateBoardStandardResults(roster, marksMap, subjectsConfig);
+    const meritList =
+      studentFilterId !== null
+        ? fullMeritList.filter((item: any) => item.student?.id === studentFilterId)
+        : fullMeritList;
 
     return {
       success: true,

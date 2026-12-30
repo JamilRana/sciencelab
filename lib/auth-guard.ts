@@ -24,15 +24,15 @@ export async function getCurrentSession() {
   try {
     session = await getServerSession(authOptions);
   } catch {
-    // When called outside Next.js request scope (e.g. CLI/tests), check test mock
-    if ((globalThis as any).__TEST_SESSION_USER__) {
+    // When called outside Next.js request scope in tests, check test mock
+    if (process.env.NODE_ENV === "test" && (globalThis as any).__TEST_SESSION_USER__) {
       return { user: (globalThis as any).__TEST_SESSION_USER__ };
     }
     return null;
   }
 
   if (!session?.user?.id) {
-    if ((globalThis as any).__TEST_SESSION_USER__) {
+    if (process.env.NODE_ENV === "test" && (globalThis as any).__TEST_SESSION_USER__) {
       return { user: (globalThis as any).__TEST_SESSION_USER__ };
     }
     return null;
@@ -157,19 +157,6 @@ export function requireJobSecret(request: Request): {
       request.headers.get("x-cron-secret")?.trim() ||
       request.headers.get("x-job-secret")?.trim() ||
       "";
-  }
-
-  // Check URL query parameters
-  if (!providedSecret) {
-    try {
-      const url = new URL(request.url);
-      providedSecret =
-        url.searchParams.get("key")?.trim() ||
-        url.searchParams.get("secret")?.trim() ||
-        "";
-    } catch {
-      // Ignore URL parsing errors
-    }
   }
 
   if (!providedSecret) {

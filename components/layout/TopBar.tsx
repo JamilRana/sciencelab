@@ -34,6 +34,7 @@ export function TopBar({
               onClick={onOpenMobileMenu}
               className="lg:hidden p-1.5 text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 rounded-lg transition-colors focus-ring"
               title="Open Navigation Menu"
+              aria-label="Open navigation menu"
             >
               <Menu className="h-5 w-5" />
             </button>

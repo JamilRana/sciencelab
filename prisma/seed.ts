@@ -12,7 +12,11 @@ import { Role } from "@prisma/client";
 async function main() {
   console.log('Start seeding...');
 
-  const hashedPassword = await bcrypt.hash("Sl@bcc2015", 10);
+  const seedPassword = process.env.SEED_ADMIN_PASSWORD;
+  if (!seedPassword || seedPassword.length < 8) {
+    throw new Error("SEED_ADMIN_PASSWORD environment variable (min 8 chars) is required to run seed.");
+  }
+  const hashedPassword = await bcrypt.hash(seedPassword, 10);
  await prisma.user.deleteMany();
   await prisma.user.createMany({
     data: [

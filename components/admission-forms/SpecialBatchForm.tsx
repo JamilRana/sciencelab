@@ -20,7 +20,6 @@ export function SpecialBatchForm({
   theme = "emerald",
   showWatermark = true,
   showDigitalSeal = true,
-  showDigitalSignature = true,
 }: SpecialBatchFormProps) {
   const isBlank = fillMode === "blank";
 
@@ -60,8 +59,6 @@ export function SpecialBatchForm({
       labelColor: "text-zinc-950",
     },
   }[theme];
-
-  const cleanMobileNumber = (data.hotline || "").replace(/হটলাইন[:\s]*/gi, "").trim();
 
   return (
     <div
@@ -118,12 +115,6 @@ export function SpecialBatchForm({
               <h2 className={`text-sm sm:text-base font-bold mt-0.5 tracking-wide ${themeStyles.subtitleText}`}>
                 {data.examTitle || "এসএসসি স্পেশাল ব্যাচ ২০২৭"}
               </h2>
-
-              {cleanMobileNumber && (
-                <p className="text-xs sm:text-sm font-extrabold text-zinc-950 tracking-wider font-mono mt-0.5">
-                  {cleanMobileNumber}
-                </p>
-              )}
             </div>
 
             {/* Right: Passport Photo Frame */}
@@ -353,11 +344,6 @@ export function SpecialBatchForm({
               <h3 className={`text-sm font-bold mt-0.5 ${themeStyles.subtitleText}`}>
                 {data.examTitle || "এসএসসি স্পেশাল ব্যাচ ২০২৭"}
               </h3>
-              {cleanMobileNumber && (
-                <p className="text-xs font-extrabold text-zinc-950 tracking-wider font-mono mt-0.5">
-                  {cleanMobileNumber}
-                </p>
-              )}
             </div>
 
             {/* Right: Candidate Photo Box */}
@@ -462,22 +448,13 @@ export function SpecialBatchForm({
               <span className="font-semibold text-zinc-600">Science Lab Academic System</span>
             </div>
 
-            {/* Controller / Director Signature */}
+            {/* Controller Signature */}
             <div className="flex flex-col items-center">
-              {showDigitalSignature ? (
-                <div className="h-11 flex flex-col items-center justify-end mb-1">
-                  <span className="font-serif italic font-bold text-indigo-900 text-sm tracking-widest rotate-[-5deg]">
-                    Director, SL
-                  </span>
-                  <div className="w-40 border-b border-zinc-400 mt-1" />
-                </div>
-              ) : (
-                <div className="h-11 flex flex-col items-center justify-end mb-1">
-                  <div className="w-40 border-b border-zinc-400 border-dashed" />
-                </div>
-              )}
+              <div className="h-11 flex flex-col items-center justify-end mb-1">
+                <div className="w-40 border-b border-zinc-400 border-dashed" />
+              </div>
               <span className="font-bold text-zinc-800 text-xs sm:text-sm">
-                পরিচালক / পরীক্ষা নিয়ন্ত্রক
+                পরীক্ষা নিয়ন্ত্রক
               </span>
             </div>
           </div>

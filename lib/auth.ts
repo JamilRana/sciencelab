@@ -28,6 +28,36 @@ declare module "next-auth/jwt" {
   }
 }
 
+const LOGIN_RATE_LIMIT_MAX = 10;
+const LOGIN_RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
+const failedLoginAttempts = new Map<string, { count: number; resetAt: number }>();
+
+function isLoginRateLimited(username: string): boolean {
+  const key = username.trim().toLowerCase();
+  const entry = failedLoginAttempts.get(key);
+  if (!entry) return false;
+  if (Date.now() > entry.resetAt) {
+    failedLoginAttempts.delete(key);
+    return false;
+  }
+  return entry.count >= LOGIN_RATE_LIMIT_MAX;
+}
+
+function recordFailedLogin(username: string) {
+  const key = username.trim().toLowerCase();
+  const now = Date.now();
+  const entry = failedLoginAttempts.get(key);
+  if (!entry || now > entry.resetAt) {
+    failedLoginAttempts.set(key, { count: 1, resetAt: now + LOGIN_RATE_LIMIT_WINDOW_MS });
+  } else {
+    entry.count += 1;
+  }
+}
+
+function clearFailedLogins(username: string) {
+  failedLoginAttempts.delete(username.trim().toLowerCase());
+}
+
 export const authOptions: NextAuthOptions = {
   providers: [
     CredentialsProvider({
@@ -41,12 +71,19 @@ export const authOptions: NextAuthOptions = {
           return null;
         }
 
+        const username = (credentials.username as string).trim();
+        if (isLoginRateLimited(username)) {
+          console.warn(`[NextAuth] Rate-limited login attempt for user: ${username}`);
+          return null;
+        }
+
         try {
           const user = await prisma.user.findUnique({
-            where: { username: credentials.username as string },
+            where: { username },
           });
 
           if (!user || !user.active) {
+            recordFailedLogin(username);
             return null;
           }
 
@@ -56,8 +93,11 @@ export const authOptions: NextAuthOptions = {
           );
 
           if (!isValidPassword) {
+            recordFailedLogin(username);
             return null;
           }
+
+          clearFailedLogins(username);
 
         // Look up teacher or student by userId or mobile/email
         let teacherId: number | undefined;

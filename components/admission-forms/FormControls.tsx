@@ -579,7 +579,7 @@ export function FormControls({
             </div>
           </div>
 
-          {/* Watermark & Seal Toggles */}
+          {/* Watermark Toggle */}
           <div className="flex items-center gap-3">
             <label className="flex items-center gap-1.5 cursor-pointer font-medium text-zinc-700 select-none">
               <input
@@ -589,16 +589,6 @@ export function FormControls({
                 className="rounded border-zinc-300 text-emerald-600 focus:ring-emerald-500"
               />
               <span>জলছাপ (Watermark)</span>
-            </label>
-
-            <label className="flex items-center gap-1.5 cursor-pointer font-medium text-zinc-700 select-none">
-              <input
-                type="checkbox"
-                checked={showDigitalSignature}
-                onChange={(e) => setShowDigitalSignature(e.target.checked)}
-                className="rounded border-zinc-300 text-emerald-600 focus:ring-emerald-500"
-              />
-              <span>ডিজিটাল স্বাক্ষর</span>
             </label>
           </div>
         </div>
@@ -620,7 +610,7 @@ export function FormControls({
           </div>
 
           {/* Row 1: Exam/Form Title & Subtitle */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-bold text-zinc-700 mb-1">
                 পরীক্ষা / ব্যাচের শিরোনাম
@@ -668,18 +658,6 @@ export function FormControls({
                 type="text"
                 value={formData.campusAddress}
                 onChange={(e) => updateField("campusAddress", e.target.value)}
-                className="w-full px-3 py-1.5 text-xs border border-zinc-300 rounded-lg focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-zinc-700 mb-1">
-                অফিসিয়াল হটলাইন
-              </label>
-              <input
-                type="text"
-                value={formData.hotline}
-                onChange={(e) => updateField("hotline", e.target.value)}
                 className="w-full px-3 py-1.5 text-xs border border-zinc-300 rounded-lg focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
               />
             </div>

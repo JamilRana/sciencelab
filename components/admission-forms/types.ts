@@ -31,8 +31,8 @@ export interface AdmissionFormData {
   examTitle: string;            // e.g. "জুনিয়র বৃত্তি পরীক্ষা ২০২৬"
   formTitle: string;            // e.g. "ভর্তি ফরম"
   subtitle: string;             // e.g. "সায়েন্স ল্যাব কোচিং সেন্টার"
-  campusAddress: string;        // e.g. "প্রধান শাখা, শেরপুর"
-  hotline: string;              // e.g. "০১৭১২-XXXXXX"
+  campusAddress: string;        // e.g. "ত্রিশাল, ময়মন্সিং"
+  hotline: string;              // removed
   examDate: string;             // e.g. "২৫ ডিসেম্বর ২০২৬ (শুক্রবার)"
   examTime: string;             // e.g. "সকাল ১০:০০ টা - ১১:৩০ টা"
   examVenue: string;            // e.g. "সায়েন্স ল্যাব প্রধান ভবন"
@@ -65,8 +65,8 @@ export const DEFAULT_SSC_2027_FORM: AdmissionFormData = {
   studentNameEnglish: "Ahmed Tanvir",
   fatherName: "মোঃ রফিকুল ইসলাম",
   motherName: "মোসাঃ পারভীন আক্তার",
-  schoolName: "শেরপুর সরকারি ভিক্টোরিয়া একাডেমি",
-  address: "বাসা নং ১২, কলেজ রোড, শেরপুর সদর, শেরপুর",
+  schoolName: "ত্রিশাল সরকারি নজরুল একাডেমি",
+  address: "ত্রিশাল, ময়মন্সিং",
   dateOfBirth: "১২/০৫/২০১০",
   gender: "ছাত্র",
   bloodGroup: "B+",
@@ -82,8 +82,8 @@ export const DEFAULT_SSC_2027_FORM: AdmissionFormData = {
   examTitle: "এসএসসি স্পেশাল ব্যাচ ২০২৭",
   formTitle: "ভর্তি ফরম (স্পেশাল ব্যাচ)",
   subtitle: "সায়েন্স ল্যাব কোচিং সেন্টার",
-  campusAddress: "শেরপুর ক্যাম্পাস | মানসম্মত শিক্ষার বিশ্বস্ত প্রতিষ্ঠান",
-  hotline: "০১৭১২-৩৪৫৬৭৮, ০১৯১১-৯৮৭৬৫৪",
+  campusAddress: "ত্রিশাল, ময়মন্সিং | মানসম্মত শিক্ষার বিশ্বস্ত প্রতিষ্ঠান",
+  hotline: "",
   examDate: "১৫ জানুয়ারি ২০২৭ (শুক্রবার)",
   examTime: "সকাল ১০:০০ টা - ১১:৩০ টা",
   examVenue: "সায়েন্স ল্যাব প্রধান ভবন (২য় তলা)",
@@ -99,8 +99,8 @@ export const DEFAULT_JSC_2026_FORM: AdmissionFormData = {
   studentNameEnglish: "Abdullah Al Noman",
   fatherName: "মোঃ রফিকুল ইসলাম",
   motherName: "মোসাঃ পারভীন আক্তার",
-  schoolName: "শেরপুর সরকারি ভিক্টোরিয়া একাডেমি",
-  address: "বাসা নং ১২, কলেজ রোড, শেরপুর সদর, শেরপুর",
+  schoolName: "ত্রিশাল সরকারি নজরুল একাডেমি",
+  address: "ত্রিশাল, ময়মন্সিং",
   dateOfBirth: "১২/০৫/২০১২",
   gender: "ছাত্র",
   bloodGroup: "B+",
@@ -116,8 +116,8 @@ export const DEFAULT_JSC_2026_FORM: AdmissionFormData = {
   examTitle: "জুনিয়র বৃত্তি পরীক্ষা ২০২৬",
   formTitle: "ভর্তি ফরম (স্পেশাল ব্যাচ)",
   subtitle: "সায়েন্স ল্যাব কোচিং সেন্টার",
-  campusAddress: "শেরপুর ক্যাম্পাস | মানসম্মত শিক্ষার বিশ্বস্ত প্রতিষ্ঠান",
-  hotline: "০১৭১২-৩৪৫৬৭৮, ০১৯১১-৯৮৭৬৫৪",
+  campusAddress: "ত্রিশাল, ময়মন্সিং | মানসম্মত শিক্ষার বিশ্বস্ত প্রতিষ্ঠান",
+  hotline: "",
   examDate: "২৫ ডিসেম্বর ২০২৬ (শুক্রবার)",
   examTime: "সকাল ১০:০০ টা - ১১:৩০ টা",
   examVenue: "সায়েন্স ল্যাব প্রধান ভবন (২য় তলা)",
@@ -136,8 +136,8 @@ export const DEFAULT_REGULAR_FORM: AdmissionFormData = {
   studentNameEnglish: "Fahmida Tasnim",
   fatherName: "মোঃ জহিরুল হক",
   motherName: "নাজমা বেগম",
-  schoolName: "শেরপুর সরকারি বালিকা উচ্চ বিদ্যালয়",
-  address: "নয়ানী বাজার, শেরপুর টাউন, শেরপুর",
+  schoolName: "ত্রিশাল বালিকা উচ্চ বিদ্যালয়",
+  address: "ত্রিশাল, ময়মন্সিং",
   dateOfBirth: "১৫/০৮/২০১১",
   gender: "ছাত্রী",
   bloodGroup: "O+",
@@ -153,8 +153,8 @@ export const DEFAULT_REGULAR_FORM: AdmissionFormData = {
   examTitle: "ভর্তি ফরম ও প্রবেশপত্র - ২০২৬",
   formTitle: "নিয়মিত শ্রেণি ভর্তি ফরম (৬ষ্ঠ - ১০ম)",
   subtitle: "সায়েন্স ল্যাব কোচিং সেন্টার",
-  campusAddress: "শেরপুর ক্যাম্পাস | মানসম্মত শিক্ষার বিশ্বস্ত প্রতিষ্ঠান",
-  hotline: "০১৭১২-৩৪৫৬৭৮, ০১৯১১-৯৮৭৬৫৪",
+  campusAddress: "ত্রিশাল, ময়মন্সিং | মানসম্মত শিক্ষার বিশ্বস্ত প্রতিষ্ঠান",
+  hotline: "",
   examDate: "নির্ধারিত তারিখ অনুযায়ী",
   examTime: "সকাল ০৯:০০ টা - ১০:৩০ টা",
   examVenue: "সায়েন্স ল্যাব ৩য় তলা, কক্ষ নং ২০৩",

@@ -24,6 +24,30 @@ export async function GET(
     }
 
     const examIdNum = parseInt(id, 10);
+    if (isNaN(examIdNum) || examIdNum <= 0) {
+      return NextResponse.json({ error: "Invalid exam ID" }, { status: 400 });
+    }
+
+    let studentFilterId: number | null = null;
+    if (auth.user.role === "STUDENT") {
+      const student = await prisma.student.findFirst({
+        where: {
+          OR: [
+            { userId: parseInt(auth.user.id, 10) },
+            { mobile: auth.user.username },
+            { email: auth.user.username },
+          ],
+        },
+        select: { id: true, class: true },
+      });
+      if (!student) {
+        return NextResponse.json({ error: "Student profile not found" }, { status: 404 });
+      }
+      if (student.class !== studentClass) {
+        return NextResponse.json({ error: "Unauthorized: Class mismatch" }, { status: 403 });
+      }
+      studentFilterId = student.id;
+    }
 
     // 🔹 Fetch exam with all subjects and marks
     const exam = await prisma.exam.findUnique({
@@ -34,6 +58,7 @@ export async function GET(
             marks: {
               where: {
                 student: { active: true },
+                ...(studentFilterId !== null ? { studentId: studentFilterId } : {}),
               },
               include: {
                 student: {
