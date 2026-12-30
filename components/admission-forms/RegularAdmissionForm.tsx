@@ -142,23 +142,23 @@ export function RegularAdmissionForm({
           </div>
 
           {/* Form Fields Box */}
-          <div className={`border ${themeStyles.innerBorder} rounded-md p-3.5 bg-white flex-1 flex flex-col justify-between gap-2 text-xs sm:text-sm`}>
+          <div className={`border ${themeStyles.innerBorder} rounded-md p-4 bg-white flex-1 flex flex-col justify-between gap-2.5 text-sm`}>
               
               {/* Row 1: ভর্তিচ্ছু শ্রেণি & শিক্ষাবর্ষ */}
-              <div className="grid grid-cols-12 gap-1.5 text-xs">
-                <div className={`col-span-8 border border-dashed ${themeStyles.dashedBorder} rounded px-2 py-0.5 flex items-center gap-2`}>
+              <div className="grid grid-cols-12 gap-2.5 text-sm">
+                <div className={`col-span-8 border border-dashed ${themeStyles.dashedBorder} rounded px-3 py-2 min-h-[42px] flex items-center gap-2`}>
                   <span className={`font-bold whitespace-nowrap ${themeStyles.labelColor}`}>
                     ভর্তিচ্ছু শ্রেণি:
                   </span>
                   <span className="font-extrabold text-zinc-900">
                     {!isBlank ? data.targetClass : ""}
                   </span>
-                  <span className="text-zinc-400 text-[10px] ml-auto">
+                  <span className="text-zinc-400 text-xs ml-auto">
                     (৬ষ্ঠ / ৭ম / ৮ম / ৯ম / ১০ম)
                   </span>
                 </div>
 
-                <div className={`col-span-4 border border-dashed ${themeStyles.dashedBorder} rounded px-2 py-0.5 flex items-center justify-between`}>
+                <div className={`col-span-4 border border-dashed ${themeStyles.dashedBorder} rounded px-3 py-2 min-h-[42px] flex items-center justify-between`}>
                   <span className={`font-bold whitespace-nowrap ${themeStyles.labelColor}`}>
                     শিক্ষাবর্ষ:
                   </span>
@@ -169,28 +169,28 @@ export function RegularAdmissionForm({
               </div>
 
               {/* Field: ছাত্র/ছাত্রীর নাম (বাংলা) */}
-              <div className="flex items-center gap-1.5 text-xs">
-                <span className={`font-bold whitespace-nowrap min-w-[135px] ${themeStyles.labelColor}`}>
+              <div className="flex items-center gap-2 text-sm">
+                <span className={`font-bold whitespace-nowrap min-w-[155px] ${themeStyles.labelColor}`}>
                   ছাত্র/ছাত্রীর নাম (বাংলা):
                 </span>
-                <div className={`flex-1 border-b border-dashed ${themeStyles.dashedBorder} px-2 py-0.5 min-h-[19px] flex items-center font-bold text-zinc-900`}>
+                <div className={`flex-1 border-b border-dashed ${themeStyles.dashedBorder} px-2.5 py-1.5 min-h-[36px] flex items-center font-bold text-zinc-900`}>
                   {!isBlank ? data.studentNameBangla : ""}
                 </div>
               </div>
 
               {/* Field: ছাত্র/ছাত্রীর নাম (English) */}
-              <div className="flex items-center gap-1.5 text-xs">
-                <span className={`font-bold whitespace-nowrap min-w-[135px] ${themeStyles.labelColor}`}>
+              <div className="flex items-center gap-2 text-sm">
+                <span className={`font-bold whitespace-nowrap min-w-[155px] ${themeStyles.labelColor}`}>
                   Name (English / Block):
                 </span>
-                <div className={`flex-1 border-b border-dashed ${themeStyles.dashedBorder} px-2 py-0.5 min-h-[19px] flex items-center font-bold tracking-wider text-zinc-900 uppercase`}>
+                <div className={`flex-1 border-b border-dashed ${themeStyles.dashedBorder} px-2.5 py-1.5 min-h-[36px] flex items-center font-bold tracking-wider text-zinc-900 uppercase`}>
                   {!isBlank ? data.studentNameEnglish : ""}
                 </div>
               </div>
 
               {/* Field: পিতার নাম */}
-              <div className={`border border-dashed ${themeStyles.dashedBorder} rounded px-2 py-0.5 flex items-center gap-2 text-xs`}>
-                <span className={`font-bold whitespace-nowrap min-w-[65px] ${themeStyles.labelColor}`}>
+              <div className={`border border-dashed ${themeStyles.dashedBorder} rounded px-3 py-2 min-h-[42px] flex items-center gap-2 text-sm`}>
+                <span className={`font-bold whitespace-nowrap min-w-[75px] ${themeStyles.labelColor}`}>
                   পিতার নাম:
                 </span>
                 <span className="font-medium text-zinc-800 truncate">
@@ -199,8 +199,8 @@ export function RegularAdmissionForm({
               </div>
 
               {/* Field: মাতার নাম */}
-              <div className={`border border-dashed ${themeStyles.dashedBorder} rounded px-2 py-0.5 flex items-center gap-2 text-xs`}>
-                <span className={`font-bold whitespace-nowrap min-w-[65px] ${themeStyles.labelColor}`}>
+              <div className={`border border-dashed ${themeStyles.dashedBorder} rounded px-3 py-2 min-h-[42px] flex items-center gap-2 text-sm`}>
+                <span className={`font-bold whitespace-nowrap min-w-[75px] ${themeStyles.labelColor}`}>
                   মাতার নাম:
                 </span>
                 <span className="font-medium text-zinc-800 truncate">
@@ -209,8 +209,8 @@ export function RegularAdmissionForm({
               </div>
 
               {/* Field: বিদ্যালয়ের নাম */}
-              <div className={`border border-dashed ${themeStyles.dashedBorder} rounded px-2 py-0.5 flex items-center gap-2 text-xs`}>
-                <span className={`font-bold whitespace-nowrap min-w-[95px] ${themeStyles.labelColor}`}>
+              <div className={`border border-dashed ${themeStyles.dashedBorder} rounded px-3 py-2 min-h-[42px] flex items-center gap-2 text-sm`}>
+                <span className={`font-bold whitespace-nowrap min-w-[105px] ${themeStyles.labelColor}`}>
                   বিদ্যালয়ের নাম:
                 </span>
                 <span className="font-medium text-zinc-800 truncate">
@@ -219,21 +219,21 @@ export function RegularAdmissionForm({
               </div>
 
               {/* Field: ঠিকানা (২ লাইন) */}
-              <div className={`border border-dashed ${themeStyles.dashedBorder} rounded px-2 py-0.5 space-y-0.5 text-xs`}>
+              <div className={`border border-dashed ${themeStyles.dashedBorder} rounded px-3 py-2 space-y-2 text-sm`}>
                 <div className="flex items-center gap-2">
-                  <span className={`font-bold whitespace-nowrap min-w-[40px] ${themeStyles.labelColor}`}>
+                  <span className={`font-bold whitespace-nowrap min-w-[48px] ${themeStyles.labelColor}`}>
                     ঠিকানা:
                   </span>
-                  <div className={`flex-1 border-b border-dashed ${themeStyles.dashedBorder} pb-0.5 min-h-[16px] font-medium text-zinc-800`}>
+                  <div className={`flex-1 border-b border-dashed ${themeStyles.dashedBorder} pb-1 min-h-[28px] font-medium text-zinc-800 flex items-center`}>
                     {!isBlank ? data.address : ""}
                   </div>
                 </div>
-                <div className={`w-full border-b border-dashed ${themeStyles.dashedBorder} min-h-[12px]`} />
+                <div className={`w-full border-b border-dashed ${themeStyles.dashedBorder} min-h-[26px]`} />
               </div>
 
               {/* Row: জন্ম তারিখ, রক্ত & ব্যাচ (অফিস কর্তৃক পূরণীয়) */}
-              <div className="grid grid-cols-12 gap-1.5 text-xs">
-                <div className={`col-span-7 border border-dashed ${themeStyles.dashedBorder} rounded px-2 py-0.5 flex items-center gap-1.5`}>
+              <div className="grid grid-cols-12 gap-2.5 text-sm">
+                <div className={`col-span-7 border border-dashed ${themeStyles.dashedBorder} rounded px-3 py-2 min-h-[50px] flex items-center gap-2`}>
                   <span className={`font-bold whitespace-nowrap ${themeStyles.labelColor}`}>
                     জন্ম তারিখ:
                   </span>
@@ -241,77 +241,77 @@ export function RegularAdmissionForm({
                     {!isBlank ? data.dateOfBirth : ""}
                   </span>
                   {!isBlank && data.bloodGroup && (
-                    <span className="ml-auto text-[10px] font-semibold text-zinc-600 bg-zinc-100 px-1 py-0.2 rounded">
+                    <span className="ml-auto text-xs font-semibold text-zinc-600 bg-zinc-100 px-1.5 py-0.5 rounded">
                       রক্ত: {data.bloodGroup}
                     </span>
                   )}
                 </div>
 
                 {/* ব্যাচ (অফিস কর্তৃক পূরণীয়) - RED DASHED BOX */}
-                <div className="col-span-5 border-2 border-dashed border-red-500 rounded px-2 py-0.5 bg-red-50/40 flex flex-col justify-center">
+                <div className="col-span-5 border-2 border-dashed border-red-500 rounded px-3 py-1.5 min-h-[50px] bg-red-50/40 flex flex-col justify-center">
                   <div className="flex items-baseline justify-between">
-                    <span className="font-bold text-red-600 text-[11px]">
+                    <span className="font-bold text-red-600 text-xs">
                       নির্ধারিত ব্যাচ:-
                     </span>
-                    <span className="text-[7.5px] font-bold text-red-500 tracking-tight">
+                    <span className="text-[8px] font-bold text-red-500 tracking-tight">
                       [ অফিস পূরণীয় ]
                     </span>
                   </div>
-                  <div className="font-bold text-red-700 text-center text-xs tracking-wider">
+                  <div className="font-bold text-red-700 text-center text-sm tracking-wider">
                     {!isBlank ? data.batchName : ""}
                   </div>
                 </div>
               </div>
 
               {/* Row: অভিভাবকের ফোন & ছাত্র/ছাত্রীর ফোন */}
-              <div className="grid grid-cols-2 gap-1.5 text-xs">
-                <div className={`border border-dashed ${themeStyles.dashedBorder} rounded px-2 py-1 flex items-center gap-1.5`}>
-                  <span className={`font-bold whitespace-nowrap text-[11px] ${themeStyles.labelColor}`}>
+              <div className="grid grid-cols-2 gap-2.5 text-sm">
+                <div className={`border border-dashed ${themeStyles.dashedBorder} rounded px-3 py-2 min-h-[44px] flex items-center gap-2`}>
+                  <span className={`font-bold whitespace-nowrap text-xs sm:text-sm ${themeStyles.labelColor}`}>
                     অভিভাবকের ফোন:
                   </span>
-                  <span className="font-extrabold text-zinc-950 font-mono text-xs tracking-wider">
+                  <span className="font-extrabold text-zinc-950 font-mono text-sm tracking-wider">
                     {!isBlank ? data.guardianMobile : ""}
                   </span>
                 </div>
 
-                <div className={`border border-dashed ${themeStyles.dashedBorder} rounded px-2 py-1 flex items-center gap-1.5`}>
-                  <span className={`font-bold whitespace-nowrap text-[11px] ${themeStyles.labelColor}`}>
+                <div className={`border border-dashed ${themeStyles.dashedBorder} rounded px-3 py-2 min-h-[44px] flex items-center gap-2`}>
+                  <span className={`font-bold whitespace-nowrap text-xs sm:text-sm ${themeStyles.labelColor}`}>
                     ছাত্র/ছাত্রীর ফোন:
                   </span>
-                  <span className="font-extrabold text-zinc-950 font-mono text-xs tracking-wider">
+                  <span className="font-extrabold text-zinc-950 font-mono text-sm tracking-wider">
                     {!isBlank ? data.studentMobile : ""}
                   </span>
                 </div>
               </div>
 
               {/* Office Registration Details */}
-              <div className="grid grid-cols-3 gap-2 pt-1">
-                <div className="border-2 border-dashed border-red-500 rounded px-2.5 py-1 bg-red-50/30 flex flex-col justify-center">
+              <div className="grid grid-cols-3 gap-2.5 pt-1">
+                <div className="border-2 border-dashed border-red-500 rounded px-3 py-2 min-h-[54px] bg-red-50/30 flex flex-col justify-center">
                   <div className="flex items-baseline justify-between">
                     <span className="font-bold text-red-600 text-xs">ভর্তি রোল নং:-</span>
-                    <span className="text-[7.5px] font-bold text-red-500">[অফিস]</span>
+                    <span className="text-[8px] font-bold text-red-500">[অফিস]</span>
                   </div>
-                  <div className="font-extrabold text-red-700 text-center text-xs sm:text-sm tracking-wider pt-0.5">
+                  <div className="font-extrabold text-red-700 text-center text-sm tracking-wider pt-0.5">
                     {!isBlank ? data.rollNo : ""}
                   </div>
                 </div>
 
-                <div className="border-2 border-dashed border-red-500 rounded px-2.5 py-1 bg-red-50/30 flex flex-col justify-center">
+                <div className="border-2 border-dashed border-red-500 rounded px-3 py-2 min-h-[54px] bg-red-50/30 flex flex-col justify-center">
                   <div className="flex items-baseline justify-between">
                     <span className="font-bold text-red-600 text-xs">রেজিস্ট্রেশন নং:-</span>
-                    <span className="text-[7.5px] font-bold text-red-500">[অফিস]</span>
+                    <span className="text-[8px] font-bold text-red-500">[অফিস]</span>
                   </div>
-                  <div className="font-extrabold text-red-700 text-center text-xs sm:text-sm tracking-wider pt-0.5">
+                  <div className="font-extrabold text-red-700 text-center text-sm tracking-wider pt-0.5">
                     {!isBlank ? data.registrationNo : ""}
                   </div>
                 </div>
 
-                <div className="border-2 border-dashed border-red-500 rounded px-2.5 py-1 bg-red-50/30 flex flex-col justify-center">
+                <div className="border-2 border-dashed border-red-500 rounded px-3 py-2 min-h-[54px] bg-red-50/30 flex flex-col justify-center">
                   <div className="flex items-baseline justify-between">
                     <span className="font-bold text-red-600 text-xs">ভর্তির তারিখ:-</span>
-                    <span className="text-[7.5px] font-bold text-red-500">[অফিস]</span>
+                    <span className="text-[8px] font-bold text-red-500">[অফিস]</span>
                   </div>
-                  <div className="font-extrabold text-red-700 text-center text-xs sm:text-sm tracking-wider pt-0.5">
+                  <div className="font-extrabold text-red-700 text-center text-sm tracking-wider pt-0.5">
                     {!isBlank ? new Date().toLocaleDateString("bn-BD") : ""}
                   </div>
                 </div>

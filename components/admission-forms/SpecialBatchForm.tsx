@@ -152,7 +152,7 @@ export function SpecialBatchForm({
               <span className={`font-bold whitespace-nowrap min-w-[140px] ${themeStyles.labelColor}`}>
                 ছাত্র/ছাত্রীর নাম (বাংলা):
               </span>
-              <div className={`flex-1 border-b border-dashed ${themeStyles.dashedBorder} px-2 py-1 min-h-[26px] flex items-center font-semibold text-zinc-900`}>
+              <div className={`flex-1 border-b border-dashed ${themeStyles.dashedBorder} px-2 py-1.5 min-h-[30px] flex items-center font-semibold text-zinc-900`}>
                 {!isBlank ? data.studentNameBangla : ""}
               </div>
             </div>
@@ -162,13 +162,13 @@ export function SpecialBatchForm({
               <span className={`font-bold whitespace-nowrap min-w-[140px] ${themeStyles.labelColor}`}>
                 Name (English / Block):
               </span>
-              <div className={`flex-1 border-b border-dashed ${themeStyles.dashedBorder} px-2 py-1 min-h-[26px] flex items-center font-bold tracking-wider text-zinc-900 uppercase`}>
+              <div className={`flex-1 border-b border-dashed ${themeStyles.dashedBorder} px-2 py-1.5 min-h-[30px] flex items-center font-bold tracking-wider text-zinc-900 uppercase`}>
                 {!isBlank ? data.studentNameEnglish : ""}
               </div>
             </div>
 
             {/* Field: পিতার নাম */}
-            <div className={`border border-dashed ${themeStyles.dashedBorder} rounded px-2.5 py-1 min-h-[28px] flex items-center gap-2 text-xs sm:text-sm`}>
+            <div className={`border border-dashed ${themeStyles.dashedBorder} rounded px-2.5 py-1.5 min-h-[34px] flex items-center gap-2 text-xs sm:text-sm`}>
               <span className={`font-bold whitespace-nowrap min-w-[70px] ${themeStyles.labelColor}`}>
                 পিতার নাম:
               </span>
@@ -178,7 +178,7 @@ export function SpecialBatchForm({
             </div>
 
             {/* Field: মাতার নাম */}
-            <div className={`border border-dashed ${themeStyles.dashedBorder} rounded px-2.5 py-1 min-h-[28px] flex items-center gap-2 text-xs sm:text-sm`}>
+            <div className={`border border-dashed ${themeStyles.dashedBorder} rounded px-2.5 py-1.5 min-h-[34px] flex items-center gap-2 text-xs sm:text-sm`}>
               <span className={`font-bold whitespace-nowrap min-w-[70px] ${themeStyles.labelColor}`}>
                 মাতার নাম:
               </span>
@@ -188,7 +188,7 @@ export function SpecialBatchForm({
             </div>
 
             {/* Field: বিদ্যালয়ের নাম */}
-            <div className={`border border-dashed ${themeStyles.dashedBorder} rounded px-2.5 py-1 min-h-[28px] flex items-center gap-2 text-xs sm:text-sm`}>
+            <div className={`border border-dashed ${themeStyles.dashedBorder} rounded px-2.5 py-1.5 min-h-[34px] flex items-center gap-2 text-xs sm:text-sm`}>
               <span className={`font-bold whitespace-nowrap min-w-[105px] ${themeStyles.labelColor}`}>
                 বিদ্যালয়ের নাম:
               </span>
@@ -198,22 +198,22 @@ export function SpecialBatchForm({
             </div>
 
             {/* Field: ঠিকানা (২ লাইন) */}
-            <div className={`border border-dashed ${themeStyles.dashedBorder} rounded px-2.5 py-1 space-y-1 text-xs sm:text-sm`}>
+            <div className={`border border-dashed ${themeStyles.dashedBorder} rounded px-2.5 py-1.5 space-y-1.5 text-xs sm:text-sm`}>
               <div className="flex items-center gap-2">
                 <span className={`font-bold whitespace-nowrap min-w-[45px] ${themeStyles.labelColor}`}>
                   ঠিকানা:
                 </span>
-                <div className={`flex-1 border-b border-dashed ${themeStyles.dashedBorder} pb-0.5 min-h-[20px] font-medium text-zinc-800`}>
+                <div className={`flex-1 border-b border-dashed ${themeStyles.dashedBorder} pb-0.5 min-h-[24px] font-medium text-zinc-800`}>
                   {!isBlank ? data.address : ""}
                 </div>
               </div>
-              <div className={`w-full border-b border-dashed ${themeStyles.dashedBorder} min-h-[20px]`} />
+              <div className={`w-full border-b border-dashed ${themeStyles.dashedBorder} min-h-[24px]`} />
             </div>
 
             {/* Row: জন্ম তারিখ, রক্ত & ব্যাচ (অফিস কর্তৃক পূরণীয়) */}
             <div className="grid grid-cols-12 gap-2 text-xs sm:text-sm">
               {/* জন্ম তারিখ */}
-              <div className={`col-span-7 border border-dashed ${themeStyles.dashedBorder} rounded px-2.5 py-1 min-h-[30px] flex items-center gap-2`}>
+              <div className={`col-span-7 border border-dashed ${themeStyles.dashedBorder} rounded px-2.5 py-1.5 min-h-[36px] flex items-center gap-2`}>
                 <span className={`font-bold whitespace-nowrap ${themeStyles.labelColor}`}>
                   জন্ম তারিখ:
                 </span>
@@ -233,7 +233,7 @@ export function SpecialBatchForm({
               </div>
 
               {/* ব্যাচ (অফিস কর্তৃক পূরণীয়) - RED DASHED BOX FROM IMAGE */}
-              <div className="col-span-5 border-2 border-dashed border-red-500 rounded px-2.5 py-1 min-h-[30px] bg-red-50/40 flex flex-col justify-center">
+              <div className="col-span-5 border-2 border-dashed border-red-500 rounded px-2.5 py-1.5 min-h-[36px] bg-red-50/40 flex flex-col justify-center">
                 <div className="flex items-baseline justify-between">
                   <span className="font-bold text-red-600 text-xs sm:text-sm">
                     ব্যাচ:-
@@ -250,7 +250,7 @@ export function SpecialBatchForm({
 
             {/* Row: অভিভাবকের ফোন & ছাত্র/ছাত্রীর ফোন */}
             <div className="grid grid-cols-2 gap-2 text-xs sm:text-sm">
-              <div className={`border border-dashed ${themeStyles.dashedBorder} rounded px-2.5 py-1 min-h-[30px] flex items-center gap-2`}>
+              <div className={`border border-dashed ${themeStyles.dashedBorder} rounded px-2.5 py-1.5 min-h-[36px] flex items-center gap-2`}>
                 <span className={`font-bold whitespace-nowrap ${themeStyles.labelColor}`}>
                   অভিভাবকের ফোন:
                 </span>
@@ -259,7 +259,7 @@ export function SpecialBatchForm({
                 </span>
               </div>
 
-              <div className={`border border-dashed ${themeStyles.dashedBorder} rounded px-2.5 py-1 min-h-[30px] flex items-center gap-2`}>
+              <div className={`border border-dashed ${themeStyles.dashedBorder} rounded px-2.5 py-1.5 min-h-[36px] flex items-center gap-2`}>
                 <span className={`font-bold whitespace-nowrap ${themeStyles.labelColor}`}>
                   ছাত্র/ছাত্রীর ফোন:
                 </span>
